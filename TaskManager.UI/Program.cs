@@ -43,7 +43,13 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        // Configurare DPI și stiluri (apel obligatoriu în .NET 6+).
+        // Setare DPI awareness înainte de orice creare de control.
+        // PerMonitorV2 = scalare per-monitor, calitate optimă pe ecrane high-DPI
+        // (laptop modern, monitor 4K). Necesar pentru ca TableLayoutPanel-urile
+        // să se adapteze corect.
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+
+        // Configurare stiluri vizuale și GDI compatibility (apel obligatoriu în .NET 6+).
         ApplicationConfiguration.Initialize();
 
         // Tratare globală a excepțiilor pe thread-ul UI.
