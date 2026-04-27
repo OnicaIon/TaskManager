@@ -150,9 +150,12 @@ partial class MainForm
         darkThemeMenuItem.Click += DarkThemeMenuItem_Click;
 
         // === topPanel ===
+        // Aspect: două rânduri de filtre, fiecare cu Label + câmp.
+        // Folosim margini generoase între Label și câmpul corespondent
+        // pentru ca textul cu diacritice să nu se suprapună peste control.
         topPanel.Dock = System.Windows.Forms.DockStyle.Top;
-        topPanel.Height = 80;
-        topPanel.Padding = new System.Windows.Forms.Padding(8);
+        topPanel.Height = 90;
+        topPanel.Padding = new System.Windows.Forms.Padding(10);
         topPanel.Controls.Add(searchLabel);
         topPanel.Controls.Add(searchTextBox);
         topPanel.Controls.Add(statusFilterLabel);
@@ -166,59 +169,66 @@ partial class MainForm
         topPanel.Controls.Add(sortDirectionCombo);
         topPanel.Controls.Add(resetFiltersButton);
 
+        // ----- Rând 1 (y=14): Căutare + Stare + Categorie + Prioritate -----
         searchLabel.Text = "Căutare:";
-        searchLabel.Location = new System.Drawing.Point(10, 12);
+        searchLabel.Location = new System.Drawing.Point(12, 17);
         searchLabel.AutoSize = true;
+        searchLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        searchTextBox.Location = new System.Drawing.Point(70, 9);
-        searchTextBox.Size = new System.Drawing.Size(200, 23);
+        searchTextBox.Location = new System.Drawing.Point(90, 14);
+        searchTextBox.Size = new System.Drawing.Size(220, 23);
         searchTextBox.PlaceholderText = "titlu sau descriere...";
         searchTextBox.TextChanged += FilterChanged;
 
         statusFilterLabel.Text = "Stare:";
-        statusFilterLabel.Location = new System.Drawing.Point(290, 12);
+        statusFilterLabel.Location = new System.Drawing.Point(330, 17);
         statusFilterLabel.AutoSize = true;
+        statusFilterLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        statusFilterCombo.Location = new System.Drawing.Point(335, 9);
-        statusFilterCombo.Size = new System.Drawing.Size(140, 23);
+        statusFilterCombo.Location = new System.Drawing.Point(390, 14);
+        statusFilterCombo.Size = new System.Drawing.Size(150, 23);
         statusFilterCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         statusFilterCombo.SelectedIndexChanged += FilterChanged;
 
         categoryFilterLabel.Text = "Categorie:";
-        categoryFilterLabel.Location = new System.Drawing.Point(490, 12);
+        categoryFilterLabel.Location = new System.Drawing.Point(560, 17);
         categoryFilterLabel.AutoSize = true;
+        categoryFilterLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        categoryFilterCombo.Location = new System.Drawing.Point(560, 9);
-        categoryFilterCombo.Size = new System.Drawing.Size(140, 23);
+        categoryFilterCombo.Location = new System.Drawing.Point(640, 14);
+        categoryFilterCombo.Size = new System.Drawing.Size(150, 23);
         categoryFilterCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         categoryFilterCombo.SelectedIndexChanged += FilterChanged;
 
         priorityFilterLabel.Text = "Prioritate:";
-        priorityFilterLabel.Location = new System.Drawing.Point(720, 12);
+        priorityFilterLabel.Location = new System.Drawing.Point(810, 17);
         priorityFilterLabel.AutoSize = true;
+        priorityFilterLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        priorityFilterCombo.Location = new System.Drawing.Point(790, 9);
-        priorityFilterCombo.Size = new System.Drawing.Size(140, 23);
+        priorityFilterCombo.Location = new System.Drawing.Point(890, 14);
+        priorityFilterCombo.Size = new System.Drawing.Size(150, 23);
         priorityFilterCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         priorityFilterCombo.SelectedIndexChanged += FilterChanged;
 
+        // ----- Rând 2 (y=52): Sortare + Direcție + Resetare -----
         sortLabel.Text = "Sortare:";
-        sortLabel.Location = new System.Drawing.Point(10, 47);
+        sortLabel.Location = new System.Drawing.Point(12, 55);
         sortLabel.AutoSize = true;
+        sortLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        sortCombo.Location = new System.Drawing.Point(70, 44);
-        sortCombo.Size = new System.Drawing.Size(180, 23);
+        sortCombo.Location = new System.Drawing.Point(90, 52);
+        sortCombo.Size = new System.Drawing.Size(220, 23);
         sortCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         sortCombo.SelectedIndexChanged += FilterChanged;
 
-        sortDirectionCombo.Location = new System.Drawing.Point(260, 44);
+        sortDirectionCombo.Location = new System.Drawing.Point(330, 52);
         sortDirectionCombo.Size = new System.Drawing.Size(150, 23);
         sortDirectionCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         sortDirectionCombo.SelectedIndexChanged += FilterChanged;
 
         resetFiltersButton.Text = "Resetare filtre";
-        resetFiltersButton.Location = new System.Drawing.Point(425, 43);
-        resetFiltersButton.Size = new System.Drawing.Size(140, 26);
+        resetFiltersButton.Location = new System.Drawing.Point(500, 51);
+        resetFiltersButton.Size = new System.Drawing.Size(150, 26);
         resetFiltersButton.Click += ResetFiltersButton_Click;
 
         // === tasksGrid ===
@@ -236,25 +246,25 @@ partial class MainForm
 
         // === bottomPanel ===
         bottomPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-        bottomPanel.Height = 50;
-        bottomPanel.Padding = new System.Windows.Forms.Padding(8);
+        bottomPanel.Height = 56;
+        bottomPanel.Padding = new System.Windows.Forms.Padding(10);
         bottomPanel.Controls.Add(addButton);
         bottomPanel.Controls.Add(editButton);
         bottomPanel.Controls.Add(deleteButton);
 
         addButton.Text = "+ Adăugare";
-        addButton.Location = new System.Drawing.Point(10, 10);
-        addButton.Size = new System.Drawing.Size(120, 30);
+        addButton.Location = new System.Drawing.Point(12, 13);
+        addButton.Size = new System.Drawing.Size(130, 32);
         addButton.Click += AddButton_Click;
 
         editButton.Text = "Modificare";
-        editButton.Location = new System.Drawing.Point(140, 10);
-        editButton.Size = new System.Drawing.Size(120, 30);
+        editButton.Location = new System.Drawing.Point(152, 13);
+        editButton.Size = new System.Drawing.Size(130, 32);
         editButton.Click += EditButton_Click;
 
         deleteButton.Text = "Ștergere";
-        deleteButton.Location = new System.Drawing.Point(270, 10);
-        deleteButton.Size = new System.Drawing.Size(120, 30);
+        deleteButton.Location = new System.Drawing.Point(292, 13);
+        deleteButton.Size = new System.Drawing.Size(130, 32);
         deleteButton.Click += DeleteButton_Click;
 
         // === statusStrip ===
@@ -272,7 +282,8 @@ partial class MainForm
         // === MainForm ===
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(1000, 600);
+        ClientSize = new System.Drawing.Size(1080, 640);
+        MinimumSize = new System.Drawing.Size(900, 500);
         Controls.Add(tasksGrid);
         Controls.Add(bottomPanel);
         Controls.Add(statusStrip);

@@ -61,81 +61,87 @@ partial class TaskEditForm
 
         // === Titlu ===
         titleLabel.Text = "Titlu *:";
-        titleLabel.Location = new System.Drawing.Point(15, 15);
+        titleLabel.Location = new System.Drawing.Point(15, 18);
         titleLabel.AutoSize = true;
+        titleLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        titleTextBox.Location = new System.Drawing.Point(120, 12);
-        titleTextBox.Size = new System.Drawing.Size(380, 23);
+        titleTextBox.Location = new System.Drawing.Point(140, 15);
+        titleTextBox.Size = new System.Drawing.Size(420, 23);
 
         // === Descriere ===
         descriptionLabel.Text = "Descriere:";
-        descriptionLabel.Location = new System.Drawing.Point(15, 50);
+        descriptionLabel.Location = new System.Drawing.Point(15, 53);
         descriptionLabel.AutoSize = true;
+        descriptionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        descriptionTextBox.Location = new System.Drawing.Point(120, 47);
-        descriptionTextBox.Size = new System.Drawing.Size(380, 100);
+        descriptionTextBox.Location = new System.Drawing.Point(140, 50);
+        descriptionTextBox.Size = new System.Drawing.Size(420, 100);
         descriptionTextBox.Multiline = true;
         descriptionTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
 
         // === Termen ===
         dueDateLabel.Text = "Termen:";
-        dueDateLabel.Location = new System.Drawing.Point(15, 165);
+        dueDateLabel.Location = new System.Drawing.Point(15, 173);
         dueDateLabel.AutoSize = true;
+        dueDateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
         dueDateEnabledCheck.Text = "Are termen";
-        dueDateEnabledCheck.Location = new System.Drawing.Point(120, 163);
+        dueDateEnabledCheck.Location = new System.Drawing.Point(140, 171);
         dueDateEnabledCheck.AutoSize = true;
         dueDateEnabledCheck.CheckedChanged += DueDateEnabledCheck_CheckedChanged;
 
-        dueDatePicker.Location = new System.Drawing.Point(220, 161);
-        dueDatePicker.Size = new System.Drawing.Size(280, 23);
+        dueDatePicker.Location = new System.Drawing.Point(255, 169);
+        dueDatePicker.Size = new System.Drawing.Size(305, 23);
         dueDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
         dueDatePicker.CustomFormat = "dd.MM.yyyy HH:mm";
         dueDatePicker.ShowUpDown = false;
 
         // === Prioritate ===
         priorityLabel.Text = "Prioritate:";
-        priorityLabel.Location = new System.Drawing.Point(15, 200);
+        priorityLabel.Location = new System.Drawing.Point(15, 208);
         priorityLabel.AutoSize = true;
+        priorityLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        priorityCombo.Location = new System.Drawing.Point(120, 197);
-        priorityCombo.Size = new System.Drawing.Size(180, 23);
+        priorityCombo.Location = new System.Drawing.Point(140, 205);
+        priorityCombo.Size = new System.Drawing.Size(200, 23);
         priorityCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 
         // === Categorie ===
         categoryLabel.Text = "Categorie:";
-        categoryLabel.Location = new System.Drawing.Point(15, 230);
+        categoryLabel.Location = new System.Drawing.Point(15, 240);
         categoryLabel.AutoSize = true;
+        categoryLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        categoryCombo.Location = new System.Drawing.Point(120, 227);
-        categoryCombo.Size = new System.Drawing.Size(180, 23);
+        categoryCombo.Location = new System.Drawing.Point(140, 237);
+        categoryCombo.Size = new System.Drawing.Size(200, 23);
         categoryCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 
         // === Stare ===
         statusLabel.Text = "Stare:";
-        statusLabel.Location = new System.Drawing.Point(15, 260);
+        statusLabel.Location = new System.Drawing.Point(15, 272);
         statusLabel.AutoSize = true;
+        statusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-        statusCombo.Location = new System.Drawing.Point(120, 257);
-        statusCombo.Size = new System.Drawing.Size(180, 23);
+        statusCombo.Location = new System.Drawing.Point(140, 269);
+        statusCombo.Size = new System.Drawing.Size(200, 23);
         statusCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 
         // === Butoane OK / Anulare ===
         okButton.Text = "OK";
-        okButton.Location = new System.Drawing.Point(305, 305);
-        okButton.Size = new System.Drawing.Size(95, 30);
+        okButton.Location = new System.Drawing.Point(355, 320);
+        okButton.Size = new System.Drawing.Size(100, 32);
         okButton.DialogResult = System.Windows.Forms.DialogResult.None;
         okButton.Click += OkButton_Click;
 
         cancelButton.Text = "Anulare";
-        cancelButton.Location = new System.Drawing.Point(405, 305);
-        cancelButton.Size = new System.Drawing.Size(95, 30);
+        cancelButton.Location = new System.Drawing.Point(460, 320);
+        cancelButton.Size = new System.Drawing.Size(100, 32);
         cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
 
         // === TaskEditForm ===
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(520, 350);
+        ClientSize = new System.Drawing.Size(580, 370);
         Controls.Add(titleLabel);
         Controls.Add(titleTextBox);
         Controls.Add(descriptionLabel);
